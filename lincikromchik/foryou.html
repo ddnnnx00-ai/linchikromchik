@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Для тебя ♡</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+
+            background: #24151d;
+            color: #f8e8ee;
+
+            font-family: 'Baloo 2', cursive;
+
+            overflow-x: hidden;
+        }
+
+
+        /* ОСНОВНАЯ СТРАНИЦА */
+
+        .page {
+            min-height: 100vh;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            padding: 70px 20px 60px;
+
+            text-align: center;
+        }
+
+
+        /* КНОПКА ГЛАВНАЯ */
+
+        .back {
+            position: fixed;
+
+            top: 30px;
+            left: 30px;
+
+            padding: 12px 22px;
+
+            background: #3d1f2d;
+            color: #f8e8ee;
+
+            border: 1px solid #9a6078;
+            border-radius: 30px;
+
+            font-family: 'Baloo 2', cursive;
+            font-size: 16px;
+
+            text-decoration: none;
+
+            transition: 0.3s;
+
+            z-index: 10;
+        }
+
+
+        .back:hover {
+            background: #5a2b40;
+
+            transform: translateY(-2px);
+        }
+
+
+        /* ЗАГОЛОВОК */
+
+        .title {
+            display: inline-block;
+
+            width: auto;
+
+            padding: 15px 40px;
+
+            margin: 0;
+
+            background: #51283a;
+
+            border: 1px solid #b06b88;
+            border-radius: 30px;
+
+            color: #f8e8ee;
+
+            font-size: 48px;
+            font-weight: 600;
+
+            line-height: 1.2;
+
+            box-shadow:
+                0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+
+        /* ЕДИНСТВЕННАЯ РАМКА ПИСЬМА */
+
+        .letter {
+            width: 750px;
+            max-width: 92%;
+
+            margin-top: 55px;
+
+            padding: 45px 50px;
+
+            background: #3d1f2d;
+
+            border: 1px solid #714456;
+
+            border-radius: 30px;
+
+            box-shadow:
+                0 10px 35px rgba(0, 0, 0, 0.25);
+
+            text-align: left;
+
+            animation: appear 0.8s ease;
+        }
+
+
+        .letter p {
+            margin: 0 0 24px;
+
+            color: #f8e8ee;
+
+            font-size: 20px;
+
+            line-height: 1.7;
+        }
+
+
+        .letter p:last-of-type {
+            margin-bottom: 0;
+        }
+
+
+        .signature {
+            margin-top: 35px !important;
+
+            margin-bottom: 0 !important;
+
+            text-align: right;
+
+            color: #d9adbd !important;
+
+            font-size: 22px !important;
+        }
+
+
+        /* СЕРДЦЕ */
+
+        .heart {
+            margin-top: 30px;
+
+            color: #d9adbd;
+
+            font-size: 35px;
+
+            animation: heartbeat 1.5s infinite;
+        }
+
+
+        @keyframes heartbeat {
+
+            0% {
+                transform: scale(1);
+            }
+
+            15% {
+                transform: scale(1.12);
+            }
+
+            30% {
+                transform: scale(1);
+            }
+
+            45% {
+                transform: scale(1.12);
+            }
+
+            60% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+
+        }
+
+
+        @keyframes appear {
+
+            from {
+                opacity: 0;
+
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+
+                transform: translateY(0);
+            }
+
+        }
+
+
+        /* КНОПКИ */
+
+        .buttons {
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            gap: 15px;
+
+            flex-wrap: wrap;
+
+            margin-top: 35px;
+        }
+
+
+        .site-button {
+            padding: 13px 25px;
+
+            background: #3d1f2d;
+
+            color: #f8e8ee;
+
+            border: 1px solid #714456;
+
+            border-radius: 22px;
+
+            font-family: 'Baloo 2', cursive;
+
+            font-size: 18px;
+
+            text-decoration: none;
+
+            transition: 0.3s;
+        }
+
+
+        .site-button:hover {
+            background: #51283a;
+
+            border-color: #9a6078;
+
+            transform: translateY(-3px);
+        }
+
+
+        /* ТЕЛЕФОН */
+
+        @media (max-width: 700px) {
+
+            .page {
+                padding: 40px 15px 50px;
+            }
+
+
+            .title {
+                font-size: 36px;
+
+                padding: 12px 25px;
+            }
+
+
+            .letter {
+                width: 100%;
+
+                max-width: 100%;
+
+                margin-top: 40px;
+
+                padding: 30px 25px;
+
+                border-radius: 25px;
+            }
+
+
+            .letter p {
+                font-size: 18px;
+
+                line-height: 1.6;
+            }
+
+
+            .back {
+                top: 20px;
+                left: 20px;
+
+                padding: 9px 17px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <main class="page">
+
+
+        <!-- ГЛАВНАЯ -->
+
+        <a
+            href="index.html"
+            class="back"
+        >
+            ← Главная
+        </a>
+
+
+        <!-- ЗАГОЛОВОК -->
+
+        <div class="title">
+            Для тебя
+        </div>
+
+
+        <!-- ПИСЬМО -->
+
+        <div class="letter">
+
+
+            <p>
+                я очень долго думала, как правильно сказать тебе всё то,
+                что чувствую, но, кажется, никаких идеальных слов всё равно
+                не существует. поэтому просто хочу сказать тебе от себя
+                и максимально честно.
+            </p>
+
+
+            <p>
+                я тебя очень сильно люблю. правда очень. иногда мне даже
+                сложно объяснить, насколько сильно ты стал для меня важен.
+                я люблю тебя за то, какой ты есть, за твой характер, за твои
+                слова, за наши разговоры, за все маленькие моменты, которые
+                мы успели разделить. люблю даже те моменты, когда мы просто
+                молчим и ничего особенного не происходит.
+            </p>
+
+
+            <p>
+                спасибо тебе за то, что ты есть в моей жизни. спасибо за каждый
+                разговор, за каждое сообщение, за твоё внимание, за поддержку,
+                за то, что когда-то впустил меня в свою жизнь и позволил мне
+                стать её частью. я правда ценю абсолютно всё, что связано с тобой.
+            </p>
+
+
+            <p>
+                наши отношения для меня — это не что-то случайное или временное.
+                они очень много для меня значат. мне дорого то, что между нами есть,
+                дорого наше доверие, наша близость, наши воспоминания и даже наши
+                обычные разговоры ни о чём. я не хочу воспринимать это как что-то
+                само собой разумеющееся, потому что ты для меня слишком ценен.
+            </p>
+
+
+            <p>
+                я очень благодарна судьбе за то, что именно ты появился в моей жизни.
+                иногда я думаю о том, как сильно всё изменилось с твоим появлением,
+                и понимаю, что не хотела бы возвращаться к тому времени,
+                когда тебя в моей жизни не было.
+            </p>
+
+
+            <p>
+                я люблю тебя. люблю настолько, что мне хочется беречь тебя,
+                поддерживать тебя, быть рядом, когда тебе хорошо, и оставаться рядом,
+                когда тебе тяжело. мне хочется знать, что с тобой всё хорошо,
+                хочется радоваться твоим радостям и просто быть человеком,
+                к которому ты всегда можешь прийти.
+            </p>
+
+
+            <p>
+                ты правда очень важен для меня. и я надеюсь, что ты никогда
+                не будешь сомневаться в этом. что бы ни происходило, мои чувства
+                к тебе для меня настоящие. я люблю тебя не за что-то конкретное
+                и не за то, что ты можешь мне дать. я люблю именно тебя.
+            </p>
+
+
+            <p>
+                спасибо тебе за нас. спасибо за всё, что уже было, и за всё,
+                что ещё будет. я очень дорожу тобой, очень дорожу нашими отношениями
+                и каждым моментом, который у нас есть.
+            </p>
+
+
+            <p>
+                я люблю тебя. очень сильно. и, наверное, мне никогда не надоест
+                говорить тебе это, потому что ты заслуживаешь знать,
+                насколько сильно тебя любят.
+            </p>
+
+
+            <p class="signature">
+                твоя Лина
+            </p>
+
+
+        </div>
+
+
+        <!-- СЕРДЦЕ -->
+
+        <div class="heart">
+            ♡
+        </div>
+
+
+        <!-- КНОПКИ -->
+
+        <div class="buttons">
+
+            <a
+                href="index.html"
+                class="site-button"
+            >
+                🏠 Главная
+            </a>
+
+
+            <a
+                href="history.html"
+                class="site-button"
+            >
+                📖 Наша история
+            </a>
+
+
+            <a
+                href="memories.html"
+                class="site-button"
+            >
+                📸 Воспоминания
+            </a>
+
+        </div>
+
+
+    </main>
+
+
+</body>
+
+</html>

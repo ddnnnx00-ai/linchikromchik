@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Воспоминания — Рома ♡ Лина</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+
+            background: #24151d;
+            color: #f8e8ee;
+
+            font-family: 'Baloo 2', cursive;
+        }
+
+
+        .container {
+            min-height: 100vh;
+
+            padding: 120px 20px 60px;
+
+            display: flex;
+            flex-direction: column;
+
+            align-items: center;
+
+            text-align: center;
+        }
+
+
+        h1 {
+            font-size: 48px;
+            font-weight: 600;
+
+            background: #51283a;
+
+            border: 1px solid #b06b88;
+            border-radius: 30px;
+
+            padding: 15px 40px;
+
+            margin-bottom: 45px;
+        }
+
+
+        /* КНОПКА НАЗАД */
+
+        .back {
+            position: fixed;
+
+            top: 30px;
+            left: 30px;
+
+            background: #3d1f2d;
+            color: #f8e8ee;
+
+            border: 1px solid #9a6078;
+            border-radius: 30px;
+
+            padding: 12px 22px;
+
+            font-family: 'Baloo 2', cursive;
+            font-size: 16px;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+
+            z-index: 10;
+        }
+
+
+        .back:hover {
+            background: #5a2b40;
+
+            transform: translateY(-2px);
+        }
+
+
+        /* КАРУСЕЛЬ */
+
+        .carousel {
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 25px;
+
+            width: 100%;
+            max-width: 1000px;
+        }
+
+
+        /* РАМКА ФОТО */
+
+        .photo-container {
+            width: 600px;
+            height: 500px;
+
+            background: #3d1f2d;
+
+            border: 1px solid #714456;
+
+            border-radius: 25px;
+
+            overflow: hidden;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+
+
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            border-radius: 20px;
+        }
+
+
+        /* СТРЕЛКИ */
+
+        .arrow {
+            width: 60px;
+            height: 60px;
+
+            flex-shrink: 0;
+
+            border-radius: 50%;
+
+            border: 1px solid #9a6078;
+
+            background: #3d1f2d;
+
+            color: #f8e8ee;
+
+            font-family: 'Baloo 2', cursive;
+
+            font-size: 36px;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+
+        .arrow:hover {
+            background: #5a2b40;
+
+            border-color: #c0809c;
+
+            transform: scale(1.1);
+        }
+
+
+        /* НОМЕР ФОТО */
+
+        .photo-number {
+            margin-top: 20px;
+
+            color: #d9adbd;
+
+            font-size: 18px;
+        }
+
+
+        /* АНИМАЦИЯ */
+
+        .slide-next {
+            animation: slideNext 0.45s ease;
+        }
+
+
+        @keyframes slideNext {
+
+            from {
+                opacity: 0;
+
+                transform: translateX(120px);
+            }
+
+            to {
+                opacity: 1;
+
+                transform: translateX(0);
+            }
+
+        }
+
+
+        .slide-prev {
+            animation: slidePrev 0.45s ease;
+        }
+
+
+        @keyframes slidePrev {
+
+            from {
+                opacity: 0;
+
+                transform: translateX(-120px);
+            }
+
+            to {
+                opacity: 1;
+
+                transform: translateX(0);
+            }
+
+        }
+
+
+        /* ========================= */
+        /* МУЗЫКАЛЬНЫЙ ПЛЕЕР */
+        /* ========================= */
+
+        .music-player {
+
+            width: 600px;
+            max-width: 100%;
+
+            margin-top: 28px;
+
+            padding: 16px 20px;
+
+            background: #3d1f2d;
+
+            border: 1px solid #714456;
+
+            border-radius: 22px;
+
+            box-shadow:
+                0 8px 25px rgba(0, 0, 0, 0.25);
+
+        }
+
+
+        .music-controls {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+        }
+
+
+        /* КНОПКА PLAY */
+
+        .play-button {
+
+            width: 48px;
+            height: 48px;
+
+            flex-shrink: 0;
+
+            border-radius: 50%;
+
+            border: 1px solid #9a6078;
+
+            background: #51283a;
+
+            color: #f8e8ee;
+
+            font-size: 20px;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+
+        }
+
+
+        .play-button:hover {
+
+            background: #5a2b40;
+
+            transform: scale(1.05);
+
+        }
+
+
+        /* ПРОГРЕСС */
+
+        .progress-container {
+
+            flex: 1;
+
+            display: flex;
+
+            align-items: center;
+
+        }
+
+
+        #progress {
+
+            width: 100%;
+
+            height: 6px;
+
+            appearance: none;
+
+            -webkit-appearance: none;
+
+            background: #714456;
+
+            border-radius: 10px;
+
+            cursor: pointer;
+
+        }
+
+
+        #progress::-webkit-slider-thumb {
+
+            appearance: none;
+
+            -webkit-appearance: none;
+
+            width: 14px;
+
+            height: 14px;
+
+            border-radius: 50%;
+
+            background: #d9adbd;
+
+            cursor: pointer;
+
+        }
+
+
+        #progress::-moz-range-thumb {
+
+            width: 14px;
+
+            height: 14px;
+
+            border-radius: 50%;
+
+            background: #d9adbd;
+
+            border: none;
+
+            cursor: pointer;
+
+        }
+
+
+        /* ГРОМКОСТЬ */
+
+        .volume {
+
+            width: 90px;
+
+        }
+
+
+        #volume {
+
+            width: 100%;
+
+            height: 5px;
+
+            appearance: none;
+
+            -webkit-appearance: none;
+
+            background: #714456;
+
+            border-radius: 10px;
+
+            cursor: pointer;
+
+        }
+
+
+        #volume::-webkit-slider-thumb {
+
+            appearance: none;
+
+            -webkit-appearance: none;
+
+            width: 12px;
+
+            height: 12px;
+
+            border-radius: 50%;
+
+            background: #d9adbd;
+
+            cursor: pointer;
+
+        }
+
+
+        #volume::-moz-range-thumb {
+
+            width: 12px;
+
+            height: 12px;
+
+            border-radius: 50%;
+
+            background: #d9adbd;
+
+            border: none;
+
+            cursor: pointer;
+
+        }
+
+
+        /* ВРЕМЯ */
+
+        .time {
+
+            min-width: 90px;
+
+            color: #d9adbd;
+
+            font-size: 14px;
+
+            text-align: right;
+
+        }
+
+
+        /* ТЕЛЕФОН */
+
+        @media (max-width: 700px) {
+
+            h1 {
+
+                font-size: 36px;
+
+                padding: 12px 25px;
+
+            }
+
+
+            .carousel {
+
+                gap: 10px;
+
+            }
+
+
+            .photo-container {
+
+                width: 70vw;
+
+                height: 60vh;
+
+            }
+
+
+            .arrow {
+
+                width: 45px;
+
+                height: 45px;
+
+                font-size: 28px;
+
+            }
+
+
+            .music-player {
+
+                width: 70vw;
+
+                padding: 12px;
+
+            }
+
+
+            .volume {
+
+                display: none;
+
+            }
+
+
+            .time {
+
+                min-width: 70px;
+
+                font-size: 12px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <button class="back" onclick="window.location.href='index.html'">
+        ← Главная
+    </button>
+
+
+    <div class="container">
+
+
+        <h1>
+            📸 Воспоминания
+        </h1>
+
+
+        <!-- КАРУСЕЛЬ -->
+
+        <div class="carousel">
+
+
+            <button
+                class="arrow"
+                onclick="previousPhoto()"
+            >
+                ‹
+            </button>
+
+
+            <div class="photo-container">
+
+                <img
+                    id="memoryPhoto"
+                    src="photos/wewe.jpg"
+                    alt="Наше воспоминание"
+                >
+
+            </div>
+
+
+            <button
+                class="arrow"
+                onclick="nextPhoto()"
+            >
+                ›
+            </button>
+
+
+        </div>
+
+
+        <div
+            class="photo-number"
+            id="photoNumber"
+        >
+            1 / 15
+        </div>
+
+
+        <!-- МУЗЫКА -->
+
+        <div class="music-player">
+
+
+            <div class="music-controls">
+
+
+                <button
+                    class="play-button"
+                    id="playButton"
+                    onclick="toggleMusic()"
+                >
+                    ▶
+                </button>
+
+
+                <div class="progress-container">
+
+                    <input
+                        type="range"
+                        id="progress"
+                        value="0"
+                        min="0"
+                        max="100"
+                    >
+
+                </div>
+
+
+                <div class="time" id="time">
+                    0:00 / 0:00
+                </div>
+
+
+                <div class="volume">
+
+                    <input
+                        type="range"
+                        id="volume"
+                        min="0"
+                        max="1"
+                        step="0.01"
+                        value="0.8"
+                    >
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+    <!-- МУЗЫКАЛЬНЫЙ ФАЙЛ -->
+
+    <audio id="music" controls>
+    <source src="./music/AQUAKEY_-_Feet_Latex_77489531.mp3" type="audio/mpeg">
+</audio>
+
+
+    <script>
+
+
+        /* ========================= */
+        /* ФОТОГРАФИИ */
+        /* ========================= */
+
+
+        const photos = [
+
+            "photos/wewe.jpg",
+            "photos/we.jpg",
+            "photos/roma.jpg",
+            "photos/hata.jpg",
+            "photos/flower.jpg",
+
+            "photos/qwerty.jpg",
+            "photos/a.jpg",
+            "photos/b.jpg",
+            "photos/d.jpg",
+            "photos/e.jpg",
+            "photos/v.jpg",
+            "photos/w.jpg",
+            "photos/n.jpg",
+            "photos/q.jpg",
+            "photos/l.jpg"
+
+        ];
+
+
+        let currentPhoto = 0;
+
+
+        function showPhoto(direction) {
+
+            const image =
+                document.getElementById("memoryPhoto");
+
+
+            image.classList.remove(
+                "slide-next",
+                "slide-prev"
+            );
+
+
+            void image.offsetWidth;
+
+
+            if (direction === "next") {
+
+                image.classList.add("slide-next");
+
+            }
+
+
+            if (direction === "previous") {
+
+                image.classList.add("slide-prev");
+
+            }
+
+
+            image.src =
+                photos[currentPhoto];
+
+
+            document.getElementById("photoNumber").textContent =
+                (currentPhoto + 1)
+                + " / "
+                + photos.length;
+
+        }
+
+
+        function nextPhoto() {
+
+            currentPhoto++;
+
+
+            if (currentPhoto >= photos.length) {
+
+                currentPhoto = 0;
+
+            }
+
+
+            showPhoto("next");
+
+        }
+
+
+        function previousPhoto() {
+
+            currentPhoto--;
+
+
+            if (currentPhoto < 0) {
+
+                currentPhoto =
+                    photos.length - 1;
+
+            }
+
+
+            showPhoto("previous");
+
+        }
+
+
+        /* ========================= */
+        /* МУЗЫКА */
+        /* ========================= */
+
+
+        const music =
+            document.getElementById("music");
+
+
+        const playButton =
+            document.getElementById("playButton");
+
+
+        const progress =
+            document.getElementById("progress");
+
+
+        const volume =
+            document.getElementById("volume");
+
+
+        const time =
+            document.getElementById("time");
+
+
+        function toggleMusic() {
+
+            if (music.paused) {
+
+                music.play();
+
+                playButton.textContent = "Ⅱ";
+
+            }
+
+            else {
+
+                music.pause();
+
+                playButton.textContent = "▶";
+
+            }
+
+        }
+
+
+        /* ПРОГРЕСС */
+
+        music.addEventListener(
+            "timeupdate",
+            function() {
+
+                if (music.duration) {
+
+                    progress.value =
+                        (music.currentTime /
+                        music.duration) * 100;
+
+                }
+
+
+                updateTime();
+
+            }
+        );
+
+
+        /* ПЕРЕМЕЩЕНИЕ ПО ПЕСНЕ */
+
+        progress.addEventListener(
+            "input",
+            function() {
+
+                if (music.duration) {
+
+                    music.currentTime =
+                        (progress.value / 100)
+                        * music.duration;
+
+                }
+
+            }
+        );
+
+
+        /* ГРОМКОСТЬ */
+
+        volume.addEventListener(
+            "input",
+            function() {
+
+                music.volume =
+                    volume.value;
+
+            }
+        );
+
+
+        music.volume = 0.8;
+
+
+        /* ВРЕМЯ */
+
+        function updateTime() {
+
+            const current =
+                formatTime(music.currentTime);
+
+
+            const duration =
+                formatTime(music.duration);
+
+
+            time.textContent =
+                current + " / " + duration;
+
+        }
+
+
+        function formatTime(seconds) {
+
+            if (!seconds ||
+                isNaN(seconds)) {
+
+                return "0:00";
+
+            }
+
+
+            const minutes =
+                Math.floor(seconds / 60);
+
+
+            const secs =
+                Math.floor(seconds % 60);
+
+
+            return minutes +
+                ":" +
+                (secs < 10 ? "0" : "") +
+                secs;
+
+        }
+
+
+        /* КОГДА ПЕСНЯ ЗАКОНЧИЛАСЬ */
+
+        music.addEventListener(
+            "ended",
+            function() {
+
+                playButton.textContent = "▶";
+
+                progress.value = 0;
+
+            }
+        );
+
+
+    </script>
+
+
+</body>
+
+</html>
